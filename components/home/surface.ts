@@ -2,7 +2,7 @@
  * THE INSTRUMENT SURFACE — the look of Home's black cards.
  *
  * Pure black, the same as the canvas, so a card is drawn by its EDGE and not by
- * its fill: white around the hero, orange around the three macro cards. One
+ * its fill: white around the hero, orange around the macro card. One
  * accent carries the whole block — the orange of the calorie ring — and it is
  * read OFF the ring's own gradient, so the glow, the edges, the markers and the
  * ring can never drift apart.
@@ -39,8 +39,8 @@ export const INSTRUMENT_CARD = {
 /**
  * The orange glow at the foot of an instrument card: transparent at the top of
  * its band, strongest at the card's bottom edge. Fractions of the BAND, never of
- * the card — whatever sits above the band can't be reached by it. Shared by the
- * calorie hero and the Diet screen's Consistency card.
+ * the card — whatever sits above the band can't be reached by it. Used by the
+ * Diet screen's Consistency card.
  */
 export const GLOW_ORANGE = [
   alpha(HOME_ORANGE, 0),

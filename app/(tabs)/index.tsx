@@ -59,7 +59,7 @@ import { track } from "@/services/telemetry";
 import { GozlinToast, useToast } from "@/components/gozlin/GozlinToast";
 import { useReceipts } from "@/components/smart/receipt";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { MACRO_BRIGHT } from "@/components/home/surface";
+import { EDGE_ORANGE, INSTRUMENT_BLACK, MACRO_BRIGHT } from "@/components/home/surface";
 import { useEntranceTrigger, type ScrollMetrics } from "@/components/home/useEntranceTrigger";
 import { WeekTable } from "@/components/home/WeekTable";
 import {
@@ -545,11 +545,10 @@ export default function HomeScreen() {
         />
       </Reveal>
 
-      {/* ── Macros: protein, carbs and fat as three small cards of their own — a
-             dot-matrix figure, the target in the regular face, and a graduated bar
-             in each macro's own colour (components/home/MacroTile). ── */}
+      {/* ── Macros: all three metrics in one outlined card, each with its own
+             dot-matrix figure, target and graduated bar. ── */}
       <Reveal index={2}>
-        <View style={[styles.gutter, styles.macroRow]}>
+        <View style={[styles.gutter, styles.macroCard]}>
           {macros.map((m) => (
             <MacroTile
               key={m.key}
@@ -1063,9 +1062,17 @@ const styles = StyleSheet.create({
   brand: { fontWeight: "900", marginTop: 3, letterSpacing: -0.2 },
   syncPill: { marginTop: Spacing.sm },
 
-  // Hero — the card itself is components/home/CalorieHero; the three macro
-  // cards beneath it share the row, and the phone's width, equally.
-  macroRow: { flexDirection: "row", gap: Spacing.sm, marginTop: Spacing.md },
+  // The three macro columns share one outlined card and the phone's width equally.
+  macroCard: {
+    flexDirection: "row",
+    marginTop: Spacing.md,
+    paddingVertical: Spacing.md,
+    paddingHorizontal: Spacing.sm,
+    backgroundColor: INSTRUMENT_BLACK,
+    borderRadius: Radius.xl,
+    borderWidth: 1,
+    borderColor: EDGE_ORANGE,
+  },
 
   // Plan
   planCard: { marginHorizontal: Spacing.screen },

@@ -1,28 +1,25 @@
 /**
- * MacroTile — one macro (protein, carbs or fat) as its own small black card.
+ * MacroTile — one macro (protein, carbs or fat) inside Home's shared card.
  *
  * Top to bottom: the macro's colour and name, how much has been eaten as a DOT
  * MATRIX figure, the target beneath it in the regular face, and a bar of eight
  * square dots that light up in the macro's own colour as the target is reached.
  *
- * THE FIGURE AND THE TARGET ARE STACKED, NOT SIDE BY SIDE. Three tiles share a
- * phone's width, so each has roughly 90pt inside its padding; a three-digit dot
- * figure takes nearly all of it, and "/ 500 g" cannot sit beside it. Stacked,
- * "350" over "/ 500 g" also reads as the fraction it is.
+ * THE FIGURE AND THE TARGET ARE STACKED, NOT SIDE BY SIDE. A three-digit dot
+ * figure and "/ 500 g" cannot sit comfortably beside each other in a column.
  *
- * THE FIGURE FITS ITS TILE, whatever the phone. It is measured, then its dots
+ * THE FIGURE FITS ITS COLUMN, whatever the phone. It is measured, then its dots
  * shrink until it fits (DotNumeral `maxWidth`), so a small phone gets smaller
- * dots rather than a figure running out of its card. Nothing is drawn until the
- * width is known, so there is no frame of an overflowing figure.
+ * dots rather than a figure running out of its card.
  */
 import { AppText, DotBar, DotNumeral } from "@/components/ui";
-import { Radius, Spacing, alpha } from "@/constants/theme";
+import { Spacing, alpha } from "@/constants/theme";
 import React, { useState } from "react";
 import { StyleSheet, View, type StyleProp, type ViewStyle } from "react-native";
-import { EDGE_ORANGE, INSTRUMENT_BLACK, INSTRUMENT_WHITE } from "./surface";
+import { INSTRUMENT_WHITE } from "./surface";
 
-/** Full-size dot pitch: three digits come to ~85pt, a seven-dot-tall 35pt. */
-const PITCH = 5;
+/** Full-size dot pitch, reduced 2% from the original 5pt figure. */
+const PITCH = 4.9;
 /**
  * The figure is full white, and the cells behind it barely there. Brighter lit
  * dots and a much fainter grid (owner, 2026-10-31) is what makes the NUMBER read
@@ -89,11 +86,7 @@ export function MacroTile({ label, tone, current, target, style }: MacroTileProp
 const styles = StyleSheet.create({
   tile: {
     flex: 1,
-    backgroundColor: INSTRUMENT_BLACK,
-    borderRadius: Radius.xl,
-    borderWidth: 1,
-    borderColor: EDGE_ORANGE,
-    padding: Spacing.md,
+    paddingHorizontal: Spacing.sm,
   },
   head: { flexDirection: "row", alignItems: "center", gap: 6 },
   dot: { width: 8, height: 8, borderRadius: 4 },
