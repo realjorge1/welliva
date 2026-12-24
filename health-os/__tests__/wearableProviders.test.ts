@@ -426,8 +426,8 @@ describe("Health Connect: exactly what is asked for", () => {
     );
   });
 
-  it("asks for the three recovery inputs only, read-only", () => {
-    expect([...HEALTH_CONNECT_READ_TYPES]).toEqual(["SleepSession", "HeartRateVariabilityRmssd", "RestingHeartRate"]);
+  it("asks for sleep only, read-only", () => {
+    expect([...HEALTH_CONNECT_READ_TYPES]).toEqual(["SleepSession"]);
     expect(plugin.READ_PERMISSIONS.some((p) => /WRITE|STEPS|CALORIES/.test(p))).toBe(false);
   });
 });

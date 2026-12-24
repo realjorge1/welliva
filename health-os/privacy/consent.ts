@@ -128,7 +128,7 @@ export const CONSENT_CATEGORY_META: Record<ConsentCategory, ConsentCategoryMeta>
   wearable: {
     label: "Wearable & health metrics",
     blurb:
-      "Read-only from Health Connect: sleep, HRV and resting heart rate, so recovery is real, not estimated. The readings stay on your phone.",
+      "On Android, welliva reads only sleep sessions from Health Connect to show sleep duration and adjust recovery. When you chat, Gozlin may receive your sleep duration and recovery score.",
     group: "integration",
     icon: "watch",
     defaultGranted: false,

@@ -88,10 +88,10 @@ export const DATA_DELETION_URL = `${LEGAL_SITE_URL}/data-deletion/`;
  * combined pill the next bleed is shown from the pack schedule. v6 had already
  * reached users, so this one re-gates.
  */
-export const LEGAL_VERSION = 7;
+export const LEGAL_VERSION = 8; // Android Health Connect now reads only sleep.
 
 /** Shown in each document header. Update alongside LEGAL_VERSION. */
-export const LEGAL_LAST_UPDATED = "20 November 2026";
+export const LEGAL_LAST_UPDATED = "24 December 2026";
 
 /** Minimum age to hold an account (the onboarding age field enforces it too). */
 export const MINIMUM_AGE = 13;
@@ -185,7 +185,7 @@ const PRIVACY: LegalDoc = {
       bullets: [
         "Calendar: read to spot travel and big days so the plan can bend around them. Only if you switch it on, welliva also adds your training sessions — and, separately, your likely cycle days — to a \"welliva\" calendar kept on this phone and synced to no account. Other apps you allow to read your calendar can see those entries",
         "Location: coarse location only (rounded to roughly 1 km) and used solely to fetch the local forecast. The forecast stays on this phone, where it shapes a note about the weather at your training time and a little extra water on a hot day",
-        "Health Connect (Android), read-only: sleep, heart-rate variability and resting heart rate, to make recovery real rather than estimated. welliva never writes to Health Connect",
+        "Health Connect on Android is optional. welliva reads only sleep sessions to show last night's sleep duration and adjust your recovery score and exercise recommendations. welliva never writes to Health Connect",
         "Health records: medications and conditions from your phone's health store",
         "Meal photos: analysed to draft a log you confirm — nothing is saved without your okay",
         "Notifications: reminders and briefings, within your quiet hours and daily limit",
@@ -214,7 +214,7 @@ const PRIVACY: LegalDoc = {
         "In your private cloud account. So your account survives a lost phone, your profile and logs are synced to our hosted database (Supabase). Rows are protected by per-user row-level security: your account can only read and write its own data. Photos and voice notes go to private storage buckets scoped to your user id, and are served through short-lived signed links — never public URLs.",
         "Your cycle log. It is stored on your phone and, by default, included in your account backup — the same sync that carries your other logs. Switch the backup off in Cycle settings and the log stays on your phone only; the copy in your cloud account is erased. It reaches the AI coach only if you switch on \"Let Gozlin see your cycle\" in Cycle settings, which is off by default; the coach then sees your cycle day, when your next period is likely, what you logged today, whether you use hormonal contraception, what you said helped a symptom, and what your logs show around your cycle (what changed when a period is late, your weight before a period, a hungrier-week plan, and a period that falls during a trip), and nothing else. \"Delete all cycle data\" erases the log from your phone and from your backup, and you can export it first.",
         "With the AI coach, only if enabled. When you use Gozlin's cloud features, a minimised summary of the relevant context — not your full history — is sent over an encrypted connection to our backend, which uses Anthropic's Claude models to generate the reply. It is used to answer you, and not to train third-party models.",
-        "From Health Connect, only if you set it up. welliva reads your sleep, heart-rate variability and resting heart rate, on your phone. The readings stay on your phone: they are not synced to your account or sent to us. When you use the AI coach, the short summary it receives can include what welliva worked out from them, such as your recovery score and last night's hours of sleep. They are never used for advertising, never sold, and never shared with anyone else. welliva's use of information received from Health Connect adheres to the Health Connect Permissions policy, including the Limited Use requirements. You can stop it at any time in Health Connect or under More → Trust.",
+        "If you enable Health Connect, welliva reads only sleep sessions on your phone. Raw sleep records stay on your device. When you use the AI coach, Gozlin may receive a summary including your sleep duration and recovery score. We do not sell this information or use it for advertising. You can also log sleep manually. welliva's use of information received from Health Connect adheres to the Health Connect Permissions policy, including the Limited Use requirements. You can revoke sleep access at any time in Health Connect settings.",
         "Weather. If you enable weather, coarse coordinates are sent to Open-Meteo to fetch a forecast. No account identifier is attached.",
       ],
     },

@@ -278,7 +278,9 @@ export function SignalsPanel({ onSynced }: { onSynced: () => Promise<void> | voi
     if (!snap) {
       Alert.alert(
         "No health data yet",
-        "Nothing came back from your health store — either access wasn't granted, or there's no sleep or heart data on this device yet. You can still log last night's sleep by hand, and recovery will use it.",
+        Platform.OS === "android"
+          ? "Check that welliva has permission to read sleep in Health Connect and that last night has a sleep record. You can also log sleep manually."
+          : "Nothing came back from your health store — either access wasn't granted, or there's no sleep or heart data on this device yet. You can still log last night's sleep by hand, and recovery will use it.",
       );
       return;
     }
@@ -286,7 +288,7 @@ export function SignalsPanel({ onSynced }: { onSynced: () => Promise<void> | voi
       "Health connected",
       snap.sleepHours !== undefined
         ? `Read ${snap.sleepHours.toFixed(1)}h of sleep from last night. Recovery will use it from now on.`
-        : "Recovery will use your sleep and heart data from now on.",
+        : "Your available readings will help estimate recovery.",
     );
   };
 
@@ -376,9 +378,11 @@ export function SignalsPanel({ onSynced }: { onSynced: () => Promise<void> | voi
                 // summary can include the recovery worked out from these and
                 // last night's hours of sleep (constants/legal.ts).
                 s.wearableSnapshot?.sleepHours !== undefined
-                ? `Last night: ${s.wearableSnapshot.sleepHours.toFixed(1)}h. Read on your phone, never synced.`
-                : "The readings stay on your phone. Gozlin sees only your recovery and last night's sleep."
-              : "Sleep, HRV and resting heart rate make recovery real instead of a training-load guess."
+                ? `Last night: ${s.wearableSnapshot.sleepHours.toFixed(1)}h. When you chat, Gozlin may receive your sleep duration and recovery score.`
+                : "No sleep duration available yet. You can log sleep manually."
+              : Platform.OS === "android"
+                ? "Optional: read sleep sessions from Health Connect to show last night's sleep and adjust recovery. When you chat, Gozlin may receive your sleep duration and recovery score."
+                : "Sleep, HRV and resting heart rate make recovery real instead of a training-load guess."
         }
         onPress={wearUnavailable ? undefined : () => void onConnectWearable()}
         disabled={wearUnavailable || s.connectingWearable}

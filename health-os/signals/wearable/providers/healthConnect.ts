@@ -63,7 +63,7 @@ function loadHealthConnect(): HealthConnectModule | null {
 
 /**
  * Everything welliva asks for. Read-only, always — and only what a feature the
- * person can see uses: these three feed the recovery score. Steps and active
+ * person can see uses: sleep duration feeds the recovery score. Steps and active
  * calories were dropped before the first build that asks (owner, 2026-11-15):
  * nothing used them, and Google approves only data a visible feature uses.
  * plugins/withHealthConnect.js declares the matching manifest permissions; a
@@ -71,8 +71,6 @@ function loadHealthConnect(): HealthConnectModule | null {
  */
 export const HEALTH_CONNECT_READ_TYPES = [
   "SleepSession",
-  "HeartRateVariabilityRmssd",
-  "RestingHeartRate",
 ] as const;
 const READ_TYPES = HEALTH_CONNECT_READ_TYPES;
 
@@ -331,7 +329,7 @@ export class HealthConnectProvider implements WearableProvider {
     try {
       return asRecords(await mod.readRecords(recordType, between(start, end)));
     } catch {
-      // A single declined record type must not take the other four down.
+      // Sleep access may have been revoked.
       return [];
     }
   }
@@ -366,18 +364,9 @@ export class HealthConnectProvider implements WearableProvider {
     if ((await this.grantedCount()) === 0) return null;
 
     const window = lastNightWindow(now);
-    const baselineStart = now.getTime() - BASELINE_DAYS * 86_400_000;
-    // Only the three types welliva asks for. Steps and active calories are not
-    // read (see HEALTH_CONNECT_READ_TYPES); the mapping still accepts them for
-    // the day a feature uses them.
-    const [sleepSessions, hrv, restingHr] = await Promise.all([
-      this.read("SleepSession", window.start, window.end),
-      this.read("HeartRateVariabilityRmssd", baselineStart, now.getTime()),
-      this.read("RestingHeartRate", baselineStart, now.getTime()),
-    ]);
-
+    const sleepSessions = await this.read("SleepSession", window.start, window.end);
     return snapshotFromHealthConnect(
-      { sleepSessions, hrv, restingHr, steps: undefined, activeEnergyKcal: undefined },
+      { sleepSessions, hrv: [], restingHr: [], steps: undefined, activeEnergyKcal: undefined },
       now,
     );
   }

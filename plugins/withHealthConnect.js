@@ -10,9 +10,9 @@
  * one tap from the Trust screen.
  *
  * What it adds to the Android manifest, and nothing more:
- *   1. The THREE read-only permissions welliva asks for (health-os/signals/
- *      wearable/providers/healthConnect.ts HEALTH_CONNECT_READ_TYPES): sleep,
- *      heart-rate variability, resting heart rate — what the recovery score
+ *   1. The single read-only permission welliva asks for (health-os/signals/
+ *      wearable/providers/healthConnect.ts HEALTH_CONNECT_READ_TYPES): sleep
+ *      duration — what the recovery score
  *      uses. Steps and active calories were dropped (owner, 2026-11-15):
  *      nothing used them. No write permission, ever.
  *   2. HealthPermissionsRationaleActivity — answers
@@ -31,8 +31,6 @@ const { AndroidConfig, withAndroidManifest, withDangerousMod } = require("@expo/
 
 const READ_PERMISSIONS = [
   "android.permission.health.READ_SLEEP",
-  "android.permission.health.READ_HEART_RATE_VARIABILITY",
-  "android.permission.health.READ_RESTING_HEART_RATE",
 ];
 
 const RATIONALE_ACTION = "androidx.health.ACTION_SHOW_PERMISSIONS_RATIONALE";
