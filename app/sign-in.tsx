@@ -14,7 +14,7 @@ import {
   type PendingSocial,
 } from "@/components/AuthKit";
 import { friendlyAuthError, isEmailNotConfirmed } from "@/components/auth/authErrors";
-import { OFFERED_SIGN_IN } from "@/components/auth/signInMethods";
+
 import { useAuth } from "@/components/SupabaseAuthProvider";
 import { Link, useRouter } from "expo-router";
 import React, { useState } from "react";
@@ -39,12 +39,6 @@ import { Pressable, Text } from "react-native";
  * something new; typing still clears it; an unconfirmed address still routes to
  * /verify-email rather than dead-ending on an error line, because that failure
  * has somewhere better to go than a sentence.
- *
- * ── WHILE EMAIL IS NOT OFFERED ──────────────────────────────────────────────
- * `OFFERED_SIGN_IN.email` (components/auth/signInMethods.ts) hides the
- * disclosure and keeps the form shut; everything else stays, so flipping the
- * switch back restores the screen exactly. Errors still have a home — the
- * standalone banner below the rows.
  */
 
 export default function SignInScreen() {
@@ -68,10 +62,6 @@ export default function SignInScreen() {
   const [error, setError] = useState<string | null>(null);
 
   const loading = emailLoading || pendingSocial !== null || isLoading;
-  // Nothing can open a form we are not offering — including the social
-  // failure path below, which would otherwise pop it open to show its error.
-  const emailOffered = OFFERED_SIGN_IN.email;
-  const formOpen = emailOffered && showEmailForm;
 
   /**
    * What to show. A redirect error — an expired confirmation link, a refused
@@ -92,7 +82,7 @@ export default function SignInScreen() {
 
   const onEmailSignIn = async () => {
     clearErrors();
-    if (!email || !password) {
+    if (!email.trim() || !password) {
       setError("Please enter email and password");
       return;
     }
@@ -128,10 +118,6 @@ export default function SignInScreen() {
       else await signInWithFacebook();
     } catch (err) {
       console.error(`${provider} sign in error:`, err);
-      // A social failure has no form to sit under, so open the disclosure —
-      // otherwise the banner would render into a collapsed block and the tap
-      // would look like it did nothing at all.
-      setShowEmailForm(true);
       setError(friendlyAuthError(err));
     } finally {
       setPendingSocial(null);
@@ -158,15 +144,13 @@ export default function SignInScreen() {
         disabled={loading}
       />
 
-      {emailOffered && (
-        <AuthEmailToggle
-          open={formOpen}
-          onPress={toggleEmailForm}
-          label={formOpen ? "Hide email sign in" : "Continue with email"}
-        />
-      )}
+      <AuthEmailToggle
+        open={showEmailForm}
+        onPress={toggleEmailForm}
+        label={showEmailForm ? "Hide email sign in" : "Continue with email"}
+      />
 
-      {formOpen && (
+      {showEmailForm && (
         <AuthFormBlock>
           <AuthField
             icon="mail-outline"
@@ -213,7 +197,7 @@ export default function SignInScreen() {
 
       {/* The banner has nowhere to live while the form is closed, so it comes
           out to the sheet's own gutter instead of vanishing. */}
-      {!formOpen && shownError && (
+      {!showEmailForm && shownError && (
         <AuthFormBlock>
           <AuthError message={shownError} />
         </AuthFormBlock>
